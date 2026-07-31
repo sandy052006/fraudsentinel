@@ -1,0 +1,6 @@
+# Tells Railway's Nixpacks which Node version and start command to use
+[phases.build]
+nixPkgs = ["nodejs_20"]
+
+[start]
+cmd = "node server.js"
