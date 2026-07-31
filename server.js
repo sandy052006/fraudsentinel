@@ -18,7 +18,7 @@ app.use(express.json());
 const server = http.createServer(app);
 const wss = new WebSocketServer({ server });
 
-const PORT = 4000;
+const PORT = process.env.PORT || 4000;
 const TX_INTERVAL_MS = 2000;
 const SUMMARY_INTERVAL_MS = 12000;
 

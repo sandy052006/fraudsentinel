@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "start": "node server.js",
     "server": "node server.js",
     "dev:all": "start \"FraudSentinel Backend\" cmd /k node server.js && vite",
     "build": "vite build",
