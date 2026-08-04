@@ -4,6 +4,11 @@ node_modules/
 # Build output
 dist/
 
+# SQLite database (Railway creates its own)
+taskflow.db
+*.db
+
+
 # Environment variables
 .env
 .env.local

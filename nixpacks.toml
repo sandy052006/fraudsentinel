@@ -1,14 +1,14 @@
-# Pin Node 22 — required by Vite 8, rolldown, openai@7
+# Pin Node 22 — required by Vite 8 / rolldown
 [phases.setup]
 nixPkgs = ["nodejs_22"]
 
-# Install production dependencies only (no Vite, no devDeps needed for backend)
+# Install ALL dependencies (including devDeps — Vite is needed for the build)
 [phases.install]
-cmds = ["npm ci --omit=dev"]
+cmds = ["npm ci"]
 
-# Skip Vite build entirely — this is a backend service, not a frontend
+# Build the React frontend with Vite
 [phases.build]
-cmds = []
+cmds = ["npm run build"]
 
 [start]
 cmd = "node server.js"

@@ -1,5 +1,5 @@
 {
-  "name": "fintech",
+  "name": "taskflow",
   "private": true,
   "version": "0.0.0",
   "type": "module",
@@ -10,15 +10,18 @@
     "dev": "vite",
     "start": "node server.js",
     "server": "node server.js",
-    "dev:all": "start \"FraudSentinel Backend\" cmd /k node server.js && vite",
+    "dev:all": "start \"TaskFlow Backend\" cmd /k node server.js && vite",
     "build": "vite build",
     "lint": "oxlint",
     "preview": "vite preview"
   },
   "dependencies": {
     "@tensorflow/tfjs": "^4.22.0",
+    "bcryptjs": "^3.0.3",
+    "better-sqlite3": "^13.0.2",
     "cors": "^2.8.6",
     "express": "^5.2.1",
+    "jsonwebtoken": "^9.0.3",
     "openai": "^7.3.0",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
