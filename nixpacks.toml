@@ -1,12 +1,13 @@
 # Pin Node 22 — required by Vite 8 / rolldown
+# python3 + gnumake needed for better-sqlite3 native compilation
 [phases.setup]
-nixPkgs = ["nodejs_22"]
+nixPkgs = ["nodejs_22", "python3", "gnumake", "gcc"]
 
-# Install ALL dependencies (including devDeps — Vite is needed for the build)
+# Install ALL dependencies including devDeps (Vite is needed to build)
 [phases.install]
 cmds = ["npm ci"]
 
-# Build the React frontend with Vite
+# Build the React frontend into dist/
 [phases.build]
 cmds = ["npm run build"]
 
