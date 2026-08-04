@@ -196,13 +196,11 @@ app.get('/health', (_, res) => {
 // ── Serve React frontend (production) ───────────────
 const distPath = path.join(__dirname, 'dist');
 app.use(express.static(distPath));
-// SPA fallback — all non-API routes return index.html
-app.get('*', (req, res) => {
+// SPA fallback — Express 5 compatible (no bare '*' wildcard)
+app.use((req, res) => {
   const indexPath = path.join(distPath, 'index.html');
   res.sendFile(indexPath, (err) => {
-    if (err) {
-      res.status(404).json({ error: 'Not found' });
-    }
+    if (err) res.status(404).json({ error: 'Not found' });
   });
 });
 
